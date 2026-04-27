@@ -371,10 +371,9 @@ abstract class TrueTypeEmbedder implements Subsetter
         StringBuilder sb = new StringBuilder();
         do
         {
-            long div = num / 25;
-            int mod = (int)(num % 25);
+            int mod = (int) Math.floorMod(num, 25L);
             sb.append(BASE25.charAt(mod));
-            num = div;
+            num = Math.floorDiv(num, 25L);
         } while (num != 0 && sb.length() < 6);
 
         // pad
